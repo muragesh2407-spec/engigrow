@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ============================= SEO META ============================= -->
+  <title>EngiGrow  Custom Software &amp; SaaS Product Engineering</title>
+  <meta name="description" content="EngiGrow is a product engineering company building custom software, scalable SaaS platforms, and intelligent automation for startups and businesses. Turn your idea into a real product.">
+  <meta name="keywords" content="software development company, SaaS product development, custom software, web application development, AI automation, product engineering">
+  <meta name="author" content="EngiGrow">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.engigrow.me/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EngiGrow  Build. Scale. Grow.">
+  <meta property="og:description" content="We build custom software solutions and scalable SaaS products that help businesses turn ideas into reality.">
+  <meta property="og:url" content="https://www.engigrow.me/">
+  <meta property="og:site_name" content="EngiGrow">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EngiGrow  Build. Scale. Grow.">
+  <meta name="twitter:description" content="Custom software and scalable SaaS products engineered for growth.">
+
+  <meta name="theme-color" content="#060911">
+
+  <!-- ============================= FAVICON (placeholder) =============================
+       Inline SVG data-URI so the site has a working icon with zero extra files.
+       Replace with /favicon.ico or /favicon.svg once a real brand mark exists. -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234C8BF5'/%3E%3Cstop offset='1' stop-color='%232BD4A0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23070B12'/%3E%3Ctext x='32' y='45' font-family='Arial, sans-serif' font-size='34' font-weight='700' fill='url(%23g)' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+
+  <!-- ============================= FONTS =============================
+       Display: Space Grotesk (technical, geometric  headlines)
+       Body:    Inter (neutral, highly legible  paragraphs & UI)
+       Mono:    JetBrains Mono (engineering accent  labels, tags, eyebrows) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       TABLE OF CONTENTS
+       1.  Custom properties / design tokens
+       2.  Reset & base
+       3.  Layout utilities
+       4.  Typography helpers
+       5.  Buttons
+       6.  Ambient background
+       7.  Navigation
+       8.  Hero
+       9.  About
+       10. Services
+       11. Process
+       12. Projects
+       13. Products (SaaS)
+       14. Why Choose Us
+       15. Contact
+       16. Footer
+       17. Scroll-reveal animation
+       18. Responsive breakpoints
+    ===================================================================== */
+
+    /* ---------------------------------------------------------------------
+       1. DESIGN TOKENS  edit these to re-skin the entire site
+    --------------------------------------------------------------------- */
+    :root {
+      /* Color */
+      --bg:            #060911;
+      --bg-elevated:   #0a0f1a;
+      --bg-card:       rgba(255, 255, 255, 0.035);
+      --bg-card-hover: rgba(255, 255, 255, 0.06);
+      --border:        rgba(255, 255, 255, 0.09);
+      --border-hover:  rgba(255, 255, 255, 0.2);
+
+      --blue:          #4c8bf5;
+      --blue-bright:   #7db0ff;
+      --green:         #2bd4a0;
+      --green-bright:  #5be9c0;
+      --gradient:      linear-gradient(135deg, var(--blue) 0%, var(--green) 100%);
+      --gradient-soft: linear-gradient(135deg, rgba(76,139,245,0.16), rgba(43,212,160,0.16));
+
+      --text-primary:   #eaf1f8;
+      --text-secondary: #9aa8bc;
+      --text-tertiary:  #5c6b82;
+
+      --danger: #f0654f;
+      --success: var(--green-bright);
+
+      /* Type */
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body:    'Inter', sans-serif;
+      --font-mono:    'JetBrains Mono', monospace;
+
+      /* Layout */
+      --container: 1200px;
+      --gutter: clamp(20px, 5vw, 64px);
+      --section-pad: clamp(72px, 11vw, 140px);
+      --nav-h: 76px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 8px;
+
+      /* Motion */
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur: 0.5s;
+    }
+
+    /* ---------------------------------------------------------------------
+       2. RESET & BASE
+    --------------------------------------------------------------------- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img, svg, canvas { display: block; max-width: 100%; }
+
+    a { color: inherit; text-decoration: none; }
+
+    ul { list-style: none; }
+
+    button, input, textarea { font-family: inherit; color: inherit; }
+
+    /* Visible keyboard focus everywhere  accessibility floor */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--green-bright);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Respect reduced-motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       3. LAYOUT UTILITIES
+    --------------------------------------------------------------------- */
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    section { position: relative; padding: var(--section-pad) 0; }
+
+    /* Anchor offset so sticky nav never covers a section heading */
+    section[id] { scroll-margin-top: var(--nav-h); }
+
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px -20px rgba(76, 139, 245, 0.25);
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    /* ---------------------------------------------------------------------
+       4. TYPOGRAPHY HELPERS
+    --------------------------------------------------------------------- */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green-bright);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gradient);
+      box-shadow: 0 0 12px var(--green);
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 56px;
+    }
+
+    .section-head.center { margin-inline: auto; text-align: center; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: 21px;
+      font-weight: 600;
+    }
+
+    p { color: var(--text-secondary); }
+
+    .lead {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 620px;
+    }
+
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* ---------------------------------------------------------------------
+       5. BUTTONS
+    --------------------------------------------------------------------- */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease), background 0.3s var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn svg { width: 16px; height: 16px; transition: transform 0.3s var(--ease); }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: #051208;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px -10px rgba(43, 212, 160, 0.45);
+    }
+
+    .btn-primary:hover svg { transform: translateX(3px); }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.02);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-hover);
+      background: rgba(255,255,255,0.06);
+      transform: translateY(-2px);
+    }
+
+    .btn-small {
+      padding: 10px 18px;
+      font-size: 13.5px;
+    }
+
+    .btn-block { width: 100%; }
+
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none !important; }
+
+    /* ---------------------------------------------------------------------
+       6. AMBIENT BACKGROUND  fixed gradient blobs behind everything
+    --------------------------------------------------------------------- */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ambient::before,
+    .ambient::after {
+      content: '';
+      position: absolute;
+      width: 60vw;
+      height: 60vw;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.16;
+    }
+
+    .ambient::before {
+      top: -20%;
+      left: -10%;
+      background: var(--blue);
+    }
+
+    .ambient::after {
+      bottom: -25%;
+      right: -10%;
+      background: var(--green);
+    }
+
+    /* ---------------------------------------------------------------------
+       7. NAVIGATION
+    --------------------------------------------------------------------- */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid transparent;
+      background: transparent;
+      transition: background 0.4s var(--ease), border-color 0.4s var(--ease), backdrop-filter 0.4s var(--ease);
+    }
+
+    .nav.is-scrolled {
+      background: rgba(6, 9, 17, 0.72);
+      border-color: var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: #051208;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.25s var(--ease);
+      position: relative;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+
+    .nav-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .nav-toggle span,
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      content: '';
+      display: block;
+      width: 16px;
+      height: 1.5px;
+      background: var(--text-primary);
+      position: relative;
+      transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
+    }
+
+    .nav-toggle span::before { content: ''; position: absolute; top: -5px; width: 16px; height: 1.5px; background: var(--text-primary); }
+    .nav-toggle span::after  { content: ''; position: absolute; top: 5px;  width: 16px; height: 1.5px; background: var(--text-primary); }
+
+    .nav.is-open .nav-toggle span { background: transparent; }
+    .nav.is-open .nav-toggle span::before { transform: rotate(45deg) translate(3.5px, 3.5px); }
+    .nav.is-open .nav-toggle span::after  { transform: rotate(-45deg) translate(3.5px, -3.5px); }
+
+    .mobile-panel {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      z-index: 99;
+      background: rgba(8, 11, 19, 0.98);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      padding: 12px var(--gutter) 28px;
+      transform: translateY(-12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+    }
+
+    .nav.is-open .mobile-panel {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* :not(.btn) keeps this from outranking .btn-primary's text color
+       on the CTA link below  a plain ".mobile-panel a" selector has
+       higher specificity than ".btn-primary" and would win regardless
+       of source order. */
+    .mobile-panel a:not(.btn) {
+      display: block;
+      padding: 14px 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-panel a:not(.btn):last-of-type { border-bottom: none; }
+
+    .mobile-panel .btn { margin-top: 18px; }
+
+    /* ---------------------------------------------------------------------
+       8. HERO
+    --------------------------------------------------------------------- */
+    .hero {
+      padding-top: calc(var(--nav-h) + 64px);
+      padding-bottom: 80px;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(42px, 6.2vw, 76px);
+      margin-bottom: 24px;
+    }
+
+    .hero-copy .lead {
+      font-size: clamp(16px, 1.6vw, 19px);
+      margin-bottom: 38px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+
+    .hero-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stack-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      color: var(--text-tertiary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+    }
+
+    .hero-visual {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at 30% 20%, rgba(76,139,245,0.12), transparent 60%),
+                  radial-gradient(circle at 75% 80%, rgba(43,212,160,0.12), transparent 60%),
+                  var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    #hero-network {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ---------------------------------------------------------------------
+       9. ABOUT
+    --------------------------------------------------------------------- */
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .about-text h2 { margin-bottom: 22px; }
+
+    .about-text p { font-size: 17px; margin-bottom: 16px; }
+
+    .about-points {
+      display: grid;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .about-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    .about-point svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--green-bright);
+    }
+
+    .console {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      overflow: hidden;
+      box-shadow: 0 30px 80px -30px rgba(0,0,0,0.6);
+    }
+
+    .console-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .console-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border-hover); }
+
+    .console-title {
+      margin-left: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    .console-body {
+      padding: 22px 22px 26px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.9;
+    }
+
+    .console-body .c-muted { color: var(--text-tertiary); }
+    .console-body .c-key { color: var(--blue-bright); }
+    .console-body .c-ok { color: var(--green-bright); }
+    .console-body .c-build {
+      color: var(--text-secondary);
+    }
+    .console-body .cursor {
+      display: inline-block;
+      width: 7px;
+      height: 14px;
+      background: var(--green-bright);
+      margin-left: 6px;
+      vertical-align: middle;
+      animation: blink 1.1s steps(1) infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ---------------------------------------------------------------------
+       10. SERVICES
+    --------------------------------------------------------------------- */
+    .services-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .service-card {
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gradient-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .service-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--green-bright);
+    }
+
+    .service-card h3 { margin-bottom: 10px; }
+    .service-card p { font-size: 14.5px; }
+
+    /* ---------------------------------------------------------------------
+       11. PROCESS
+    --------------------------------------------------------------------- */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0;
+      position: relative;
+      margin-top: 24px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 23px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border) 6%, var(--border) 94%, transparent);
+    }
+
+    .timeline-step {
+      position: relative;
+      padding: 0 14px 0 0;
+    }
+
+    .timeline-node {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green-bright);
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 2;
+      transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+
+    .timeline-step:hover .timeline-node {
+      box-shadow: 0 0 0 5px rgba(43, 212, 160, 0.12);
+      border-color: var(--green-bright);
+    }
+
+    .timeline-step h4 {
+      font-size: 15.5px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-step p { font-size: 13.5px; line-height: 1.55; }
+
+    /* ---------------------------------------------------------------------
+       12. PROJECTS
+    --------------------------------------------------------------------- */
+    .projects-grid { grid-template-columns: repeat(3, 1fr); }
+
+    .project-card { overflow: hidden; display: flex; flex-direction: column; }
+
+    .project-thumb {
+      position: relative;
+      height: 190px;
+      background: linear-gradient(135deg, rgba(76,139,245,0.22), rgba(43,212,160,0.18));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .project-thumb::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    .project-thumb svg {
+      width: 42px;
+      height: 42px;
+      color: rgba(255,255,255,0.85);
+      position: relative;
+      z-index: 1;
+    }
+
+    .project-body { padding: 26px; flex: 1; display: flex; flex-direction: column; }
+
+    .project-body h3 { margin-bottom: 10px; }
+    .project-body p { font-size: 14.5px; margin-bottom: 18px; flex: 1; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+    }
+
+    /* ---------------------------------------------------------------------
+       13. PRODUCTS (SaaS)
+    --------------------------------------------------------------------- */
+    .products-grid { grid-template-columns: repeat(3, 1fr); }
+
+    .product-card { padding: 30px 26px; display: flex; flex-direction: column; }
+
+    .badge-soon {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--gradient);
+      border-radius: 999px;
+      padding: 5px 12px;
+      margin-bottom: 18px;
+    }
+
+    .product-card h3 { margin-bottom: 8px; }
+    .product-card p { font-size: 14.5px; margin-bottom: 22px; flex: 1; }
+
+    .waitlist-form {
+      display: none;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .waitlist-form.is-active { display: flex; }
+
+    .waitlist-form input {
+      flex: 1;
+      min-width: 0;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .waitlist-form input::placeholder { color: var(--text-tertiary); }
+
+    .waitlist-success {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--green-bright);
+      font-weight: 500;
+    }
+
+    .waitlist-success.is-active { display: flex; }
+
+    /* ---------------------------------------------------------------------
+       14. WHY CHOOSE US
+    --------------------------------------------------------------------- */
+    .why-grid { grid-template-columns: repeat(4, 1fr); }
+
+    .why-card { padding: 30px 24px; }
+
+    .why-icon {
+      width: 42px;
+      height: 42px;
+      margin-bottom: 20px;
+      color: var(--blue-bright);
+    }
+
+    .why-icon svg { width: 100%; height: 100%; }
+
+    .why-card h3 { font-size: 17.5px; margin-bottom: 10px; }
+    .why-card p { font-size: 14px; }
+
+    /* ---------------------------------------------------------------------
+       15. CONTACT
+    --------------------------------------------------------------------- */
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 48px;
+    }
+
+    .contact-info h2 { margin-bottom: 18px; }
+    .contact-info p { font-size: 16px; margin-bottom: 32px; }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .contact-detail svg { width: 18px; height: 18px; color: var(--green-bright); flex-shrink: 0; }
+
+    .contact-form {
+      padding: 36px;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+
+    .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .field input,
+    .field textarea {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font-size: 14.5px;
+      color: var(--text-primary);
+      transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder { color: var(--text-tertiary); }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--green-bright);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .field textarea { resize: vertical; min-height: 120px; font-family: inherit; }
+
+    .form-success {
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 30px 6px;
+    }
+
+    .form-success.is-active { display: flex; }
+    .contact-form form.is-hidden { display: none; }
+
+    .form-success-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--gradient-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-success-icon svg { width: 22px; height: 22px; color: var(--green-bright); }
+
+    /* ---------------------------------------------------------------------
+       16. FOOTER
+    --------------------------------------------------------------------- */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 64px 0 32px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 48px;
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      margin: 16px 0 0;
+      max-width: 260px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      transition: color 0.25s var(--ease);
+    }
+
+    .footer-col a:hover { color: var(--text-primary); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-tertiary);
+    }
+
+    /* ---------------------------------------------------------------------
+       17. SCROLL-REVEAL ANIMATION
+    --------------------------------------------------------------------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* =====================================================================
+       18. RESPONSIVE BREAKPOINTS
+       Grouped here (rather than scattered) so later rules win cleanly
+       without fighting base-component specificity.
+    ===================================================================== */
+
+    @media (max-width: 1024px) {
+      .services-grid,
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .projects-grid,
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .timeline { grid-template-columns: repeat(3, 1fr); row-gap: 36px; }
+      .timeline::before { display: none; }
+
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { max-width: 480px; margin: 0 auto; aspect-ratio: 16/11; }
+
+      .about-inner { grid-template-columns: 1fr; }
+      .console { max-width: 480px; }
+
+      .contact-inner { grid-template-columns: 1fr; }
+      .contact-form { padding: 28px; }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-right .btn-primary.nav-cta-desktop { display: none; }
+      .nav-toggle { display: flex; }
+      .mobile-panel { display: block; }
+    }
+
+    @media (max-width: 768px) {
+      .services-grid,
+      .why-grid,
+      .projects-grid,
+      .products-grid { grid-template-columns: 1fr; }
+
+      .timeline { grid-template-columns: 1fr; row-gap: 28px; }
+
+      .footer-top { grid-template-columns: 1fr 1fr; row-gap: 36px; }
+      .footer-brand { grid-column: 1 / -1; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      h2 { font-size: clamp(26px, 7vw, 34px); }
+    }
+
+    @media (max-width: 480px) {
+      .hero { padding-top: calc(var(--nav-h) + 36px); min-height: auto; }
+      .hero-ctas { flex-direction: column; align-items: stretch; }
+      .hero-ctas .btn { width: 100%; }
+
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+
+      section { padding: 64px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed ambient gradient glow behind all content -->
+  <div class="ambient" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       NAVIGATION
+  ===================================================================== -->
+  <header class="nav" id="site-nav">
+    <div class="nav-inner">
+      <a href="#top" class="logo">
+        <span class="logo-mark">E</span>
+        EngiGrow
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#why">Why EngiGrow</a>
+        <!-- <a href="#products">Products</a> -->
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="#contact" class="btn btn-primary btn-small nav-cta-desktop">Start a Project</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-panel">
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile dropdown panel -->
+    <div class="mobile-panel" id="mobile-panel">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#why">Why EngiGrow</a>
+      <!-- <a href="#products">Products</a> -->
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn btn-primary btn-block">Start a Project</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================================================================
+         1. HERO SECTION
+    =================================================================== -->
+    <section class="hero" id="hero">
+      <div class="container hero-inner">
+
+        <div class="hero-copy">
+          <span class="eyebrow">Product Engineering Studio</span>
+          <h1>Build. Scale. <span class="gradient-text">Grow.</span></h1>
+          <p class="lead">
+            We build custom software solutions and scalable SaaS products
+            that help businesses turn ideas into reality.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary">
+              Start a Project
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#products" class="btn btn-ghost">Explore Our Products</a>
+          </div>
+
+          <div class="hero-stack" aria-label="Capabilities">
+            <span class="stack-pill">Web Apps</span>
+            <span class="stack-pill">SaaS Platforms</span>
+            <span class="stack-pill">AI &amp; Automation</span>
+            <span class="stack-pill">Cloud Infrastructure</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <canvas id="hero-network"></canvas>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         2. ABOUT SECTION
+    =================================================================== -->
+    <section id="about">
+      <div class="container about-inner">
+
+        <div class="about-text reveal">
+          <span class="eyebrow">About EngiGrow</span>
+          <h2>Engineering Ideas Into Digital Products</h2>
+          <p>
+            EngiGrow is a product engineering company focused on creating
+            modern web applications, SaaS platforms, and intelligent software
+            solutions. We combine engineering expertise with product thinking
+            to build solutions that scale.
+          </p>
+          <p>
+            Every engagement starts with the problem, not the tech stack 
+            so what we ship is built to last, not just to demo well.
+          </p>
+
+          <div class="about-points">
+            <div class="about-point">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              Engineering-first teams, not freelance contractors
+            </div>
+            <div class="about-point">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              Product thinking baked into every technical decision
+            </div>
+            <div class="about-point">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              Architecture designed to handle growth, not just launch day
+            </div>
+          </div>
+        </div>
+
+        <div class="console reveal" aria-hidden="true">
+          <div class="console-bar">
+            <span class="console-dot"></span><span class="console-dot"></span><span class="console-dot"></span>
+            <span class="console-title">engigrow / build.log</span>
+          </div>
+          <div class="console-body">
+            <div><span class="c-muted">$</span> <span class="c-key">engigrow</span> --stage idea</div>
+            <div class="c-build">→ research complete <span class="c-ok">✓</span></div>
+            <div><span class="c-muted">$</span> <span class="c-key">engigrow</span> --stage architecture</div>
+            <div class="c-build">→ system design complete <span class="c-ok">✓</span></div>
+            <div><span class="c-muted">$</span> <span class="c-key">engigrow</span> --stage product</div>
+            <div class="c-build">→ shipping for scale<span class="cursor"></span></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. SERVICES SECTION
+    =================================================================== -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow" style="justify-content:center;">What We Do</span>
+          <h2>Services built for real products</h2>
+          <p class="lead" style="margin-inline:auto;">
+            Four core disciplines that cover a product's full lifecycle 
+            from first prototype to the system that runs it at scale.
+          </p>
+        </div>
+
+        <div class="grid services-grid">
+
+          <div class="glass-card service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 4 12l4 8"/><path d="M16 4l4 8-4 8"/></svg>
+            </div>
+            <h3>Custom Software Development</h3>
+            <p>Build scalable applications tailored to business requirements  engineered around your exact workflows, not a generic template.</p>
+          </div>
+
+          <div class="glass-card service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg>
+            </div>
+            <h3>SaaS Product Development</h3>
+            <p>Design and develop subscription-based software products from idea to launch, with billing, onboarding, and growth in mind from day one.</p>
+          </div>
+
+          <div class="glass-card service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+            </div>
+            <h3>Web Applications</h3>
+            <p>Create fast, secure, and user-friendly web platforms that hold up under real traffic, real data, and real users.</p>
+          </div>
+
+          <div class="glass-card service-card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+            </div>
+            <h3>AI &amp; Automation Solutions</h3>
+            <p>Build intelligent systems that improve workflows and efficiency  from automated pipelines to AI features inside your product.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. PROCESS SECTION
+    =================================================================== -->
+    <section id="process">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow" style="justify-content:center;">How We Work</span>
+          <h2>A process built for clarity</h2>
+          <p class="lead" style="margin-inline:auto;">
+            Six stages, no surprises. Each one ends with something concrete 
+            a spec, a prototype, a tested build  before the next begins.
+          </p>
+        </div>
+
+        <div class="timeline">
+
+          <div class="timeline-step reveal">
+            <div class="timeline-node">01</div>
+            <h4>Idea &amp; Research</h4>
+            <p>Understand the problem, the market, and the people you're building for.</p>
+          </div>
+
+          <div class="timeline-step reveal">
+            <div class="timeline-node">02</div>
+            <h4>Planning</h4>
+            <p>Define scope, architecture, and a delivery roadmap before any code is written.</p>
+          </div>
+
+          <div class="timeline-step reveal">
+            <div class="timeline-node">03</div>
+            <h4>Design</h4>
+            <p>Map user flows and interfaces that make complex systems feel simple.</p>
+          </div>
+
+          <div class="timeline-step reveal">
+            <div class="timeline-node">04</div>
+            <h4>Development</h4>
+            <p>Build with modern, maintainable code and continuous integration from day one.</p>
+          </div>
+
+          <div class="timeline-step reveal">
+            <div class="timeline-node">05</div>
+            <h4>Testing</h4>
+            <p>Stress-test functionality, performance, and security before anything ships.</p>
+          </div>
+
+          <div class="timeline-step reveal">
+            <div class="timeline-node">06</div>
+            <h4>Launch &amp; Growth</h4>
+            <p>Ship, monitor, and iterate as real usage shapes the roadmap.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. PROJECTS SECTION
+         NOTE: placeholder case studies  swap copy, tags, and links
+         with real project details once available.
+    =================================================================== -->
+<section id="about">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <span class="eyebrow">Who We Are</span>
+      <h2>Built by engineers, driven by ideas</h2>
+      <p class="lead">
+        EngiGrow started as a group of passionate engineers with a vision to build impactful technology products and help businesses transform their ideas into reality.
+      </p>
+    </div>
+
+    <div class="grid about-grid">
+
+      <div class="glass-card reveal">
+        <div class="project-thumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+
+        <div class="project-body">
+          <h3>The Beginning</h3>
+          <p>
+            Founded by a group of friends from Bengaluru, EngiGrow began with a simple goal - build meaningful technology that solves real-world problems.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="glass-card reveal">
+        <div class="project-thumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+        </div>
+
+        <div class="project-body">
+          <h3>What We Build</h3>
+          <p>
+            We design and develop custom software solutions, SaaS platforms, and AI-powered products for startups and businesses.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="glass-card reveal">
+        <div class="project-thumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/>
+            <path d="m7 16 4-5 3 3 5-7"/>
+          </svg>
+        </div>
+
+        <div class="project-body">
+          <h3>Our Mission</h3>
+          <p>
+            To create innovative products, empower businesses through technology, and build solutions that scale globally.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+    <!-- ===================================================================
+         6. SAAS PRODUCTS SECTION
+         NOTE: placeholder product names  rename once products are final.
+         "Join Waitlist" is a front-end-only mock; wire it to a real
+         email service (Mailchimp, Resend, etc.) before going live.
+    =================================================================== -->
+    <!-- <section id="products">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow" style="justify-content:center;">Our Products</span>
+          <h2>Software we're building ourselves</h2>
+          <p class="lead" style="margin-inline:auto;">
+            Alongside client projects, EngiGrow builds its own SaaS products
+            designed to solve real-world problems.
+          </p>
+        </div>
+
+        <div class="grid products-grid">
+
+          <div class="glass-card product-card reveal">
+            <span class="badge-soon">Coming Soon</span>
+            <h3>Flowstack</h3>
+            <p>A workflow automation tool that connects your team's apps and removes repetitive manual work.</p>
+            <button class="btn btn-ghost btn-small btn-block waitlist-trigger">Join Waitlist</button>
+            <form class="waitlist-form" novalidate>
+              <input type="email" placeholder="you@company.com" required aria-label="Email address">
+              <button type="submit" class="btn btn-primary btn-small">Join</button>
+            </form>
+            <div class="waitlist-success">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20 6L9 17l-5-5"/></svg>
+              You're on the list
+            </div>
+          </div>
+
+          <div class="glass-card product-card reveal">
+            <span class="badge-soon">Coming Soon</span>
+            <h3>Pulse</h3>
+            <p>A lightweight analytics dashboard built for founders who want signal, not a hundred charts they'll never read.</p>
+            <button class="btn btn-ghost btn-small btn-block waitlist-trigger">Join Waitlist</button>
+            <form class="waitlist-form" novalidate>
+              <input type="email" placeholder="you@company.com" required aria-label="Email address">
+              <button type="submit" class="btn btn-primary btn-small">Join</button>
+            </form>
+            <div class="waitlist-success">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20 6L9 17l-5-5"/></svg>
+              You're on the list
+            </div>
+          </div>
+
+          <div class="glass-card product-card reveal">
+            <span class="badge-soon">Coming Soon</span>
+            <h3>Ledgerly</h3>
+            <p>Simple, automated bookkeeping for small teams  built to remove spreadsheets from your month-end routine.</p>
+            <button class="btn btn-ghost btn-small btn-block waitlist-trigger">Join Waitlist</button>
+            <form class="waitlist-form" novalidate>
+              <input type="email" placeholder="you@company.com" required aria-label="Email address">
+              <button type="submit" class="btn btn-primary btn-small">Join</button>
+            </form>
+            <div class="waitlist-success">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M20 6L9 17l-5-5"/></svg>
+              You're on the list
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section> -->
+
+    <!-- ===================================================================
+         7. WHY CHOOSE US SECTION
+    =================================================================== -->
+    <section id="why">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow" style="justify-content:center;">Why EngiGrow</span>
+          <h2>Built like a team you'll keep working with</h2>
+        </div>
+
+        <div class="grid why-grid">
+
+          <div class="glass-card why-card reveal">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <h3>Product Mindset</h3>
+            <p>We think beyond the build  every feature is judged by whether it should exist, not just whether it can.</p>
+          </div>
+
+          <div class="glass-card why-card reveal">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Modern Technology</h3>
+            <p>We work with current, well-supported tools and frameworks, not legacy stacks held together by habit.</p>
+          </div>
+
+          <div class="glass-card why-card reveal">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="14" width="4" height="7"/><rect x="10" y="9" width="4" height="12"/><rect x="17" y="4" width="4" height="17"/></svg>
+            </div>
+            <h3>Scalable Architecture</h3>
+            <p>Systems are designed to handle growth from day one, not patched together after the fact.</p>
+          </div>
+
+          <div class="glass-card why-card reveal">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg>
+            </div>
+            <h3>Long-Term Partnership</h3>
+            <p>We stay involved after launch  as a technical partner, not a vendor that disappears after delivery.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         8. CONTACT SECTION
+         NOTE: form is front-end only. Connect the `submit` handler in
+         the script below to your backend / form service to receive
+         real submissions.
+    =================================================================== -->
+    <section id="contact">
+      <div class="container contact-inner">
+
+        <div class="contact-info reveal">
+          <span class="eyebrow">Get In Touch</span>
+          <h2>Have an idea? Let's build it.</h2>
+          <p>Tell us what you're trying to build. We'll get back to you with honest thoughts on scope, approach, and timeline.</p>
+
+          <div class="contact-detail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            contact@engigrow.me
+          </div>
+          <div class="contact-detail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            We aim to reply within 1–2 business days
+          </div>
+        </div>
+
+        <div class="glass-card contact-form reveal">
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="jane@company.com" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="company">Company</label>
+              <input type="text" id="company" name="company" placeholder="Your company (optional)">
+            </div>
+
+            <div class="field">
+              <label for="message">Project description</label>
+              <textarea id="message" name="message" placeholder="What are you trying to build?" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="contact-submit">
+              <span class="btn-label">Send Message</span>
+            </button>
+          </form>
+
+          <div class="form-success" id="form-success">
+            <div class="form-success-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <h3>Message received</h3>
+            <p>Thanks for reaching out  we'll be in touch shortly at the email you provided.</p>
+            <button class="btn btn-ghost btn-small" id="form-reset">Send another message</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+  ===================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+
+        <div class="footer-brand">
+          <a href="#top" class="logo">
+            <span class="logo-mark">E</span>
+            EngiGrow
+          </a>
+          <p>Custom software and SaaS products engineered for growth.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Work</h4>
+          <!-- <a href="#work">Projects</a>
+          <a href="#products">Products</a> -->
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="mailto:contact@engigrow.me">contact@engigrow.me</a>
+          <!-- <a href="#" rel="noopener">Twitter / X</a>
+          <a href="#" rel="noopener">LinkedIn</a> -->
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 EngiGrow. All rights reserved.</span>
+        <span>Built for ideas that scale.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       SCRIPT TABLE OF CONTENTS
+       1. Sticky nav scroll state + mobile menu toggle
+       2. Scroll-reveal animation (IntersectionObserver)
+       3. Hero network canvas animation (signature visual)
+       4. Waitlist mini-forms (Products section)
+       5. Contact form mock submission
+    ===================================================================== */
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------------------------------------------------------------------
+       1. NAV  background on scroll + mobile menu
+    --------------------------------------------------------------------- */
+    (function navBehavior() {
+      const nav = document.getElementById('site-nav');
+      const toggle = document.getElementById('nav-toggle');
+
+      const onScroll = () => {
+        nav.classList.toggle('is-scrolled', window.scrollY > 12);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      toggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      // Close mobile menu after tapping a link
+      document.querySelectorAll('.mobile-panel a').forEach(link => {
+        link.addEventListener('click', () => {
+          nav.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+
+    /* ---------------------------------------------------------------------
+       2. SCROLL REVEAL
+    --------------------------------------------------------------------- */
+    (function scrollReveal() {
+      const items = document.querySelectorAll('.reveal');
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+
+      // Stagger cards within the same grid for a more orchestrated feel
+      const grids = document.querySelectorAll('.grid');
+      grids.forEach(grid => {
+        Array.from(grid.children).forEach((child, i) => {
+          child.style.transitionDelay = `${Math.min(i * 70, 280)}ms`;
+        });
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+      items.forEach(el => observer.observe(el));
+    })();
+
+    /* ---------------------------------------------------------------------
+       3. HERO NETWORK CANVAS
+       A growing, pulsing node graph  the visual metaphor for
+       "Build. Scale. Grow." Nodes drift slowly, connect when close,
+       and send light pulses along their edges.
+    --------------------------------------------------------------------- */
+    (function heroNetwork() {
+      const canvas = document.getElementById('hero-network');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const wrap = canvas.parentElement;
+
+      let nodes = [];
+      let pulses = [];
+      let width, height, dpr;
+
+      const COLORS = { blue: '76,139,245', green: '43,212,160' };
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = wrap.clientWidth;
+        height = wrap.clientHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function seedNodes() {
+        const count = Math.max(20, Math.round((width * height) / 9000));
+        nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.18,
+          vy: (Math.random() - 0.5) * 0.18,
+          r: Math.random() * 1.6 + 1.2,
+        }));
+      }
+
+      function maybeSpawnPulse() {
+        if (Math.random() > 0.045) return;
+        const a = nodes[Math.floor(Math.random() * nodes.length)];
+        if (!a) return;
+        // find a nearby neighbour to travel toward
+        let best = null, bestDist = Infinity;
+        nodes.forEach(n => {
+          if (n === a) return;
+          const d = Math.hypot(n.x - a.x, n.y - a.y);
+          if (d < 170 && d < bestDist) { best = n; bestDist = d; }
+        });
+        if (best) {
+          pulses.push({ from: a, to: best, t: 0, color: Math.random() > 0.5 ? COLORS.blue : COLORS.green });
+        }
+      }
+
+      function step() {
+        ctx.clearRect(0, 0, width, height);
+
+        // drift nodes, bounce off edges
+        nodes.forEach(n => {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+        });
+
+        // draw connections between nearby nodes
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const a = nodes[i], b = nodes[j];
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < 150) {
+              const alpha = (1 - d / 150) * 0.35;
+              ctx.strokeStyle = `rgba(150,180,210,${alpha})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // draw nodes
+        nodes.forEach(n => {
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(210,225,240,0.85)';
+          ctx.fill();
+        });
+
+        // spawn + draw travelling pulses
+        maybeSpawnPulse();
+        pulses.forEach(p => {
+          p.t += 0.02;
+          const x = p.from.x + (p.to.x - p.from.x) * p.t;
+          const y = p.from.y + (p.to.y - p.from.y) * p.t;
+          const glow = ctx.createRadialGradient(x, y, 0, x, y, 6);
+          glow.addColorStop(0, `rgba(${p.color},0.9)`);
+          glow.addColorStop(1, `rgba(${p.color},0)`);
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(x, y, 6, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        pulses = pulses.filter(p => p.t < 1);
+
+        requestAnimationFrame(step);
+      }
+
+      function drawStaticFrame() {
+        // For reduced-motion users: a single calm frame, no animation loop.
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const a = nodes[i], b = nodes[j];
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < 150) {
+              ctx.strokeStyle = `rgba(150,180,210,${(1 - d / 150) * 0.3})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+        nodes.forEach(n => {
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(210,225,240,0.85)';
+          ctx.fill();
+        });
+      }
+
+      function init() {
+        resize();
+        seedNodes();
+        if (prefersReducedMotion) {
+          drawStaticFrame();
+        } else {
+          requestAnimationFrame(step);
+        }
+      }
+
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          resize();
+          seedNodes();
+          if (prefersReducedMotion) drawStaticFrame();
+        }, 200);
+      });
+
+      init();
+    })();
+
+    /* ---------------------------------------------------------------------
+       4. WAITLIST MINI-FORMS (Products section)
+       Front-end-only mock: reveals an email field, then a success state.
+       Replace the `setTimeout` below with a real API call when ready.
+    --------------------------------------------------------------------- */
+    (function waitlistForms() {
+      document.querySelectorAll('.product-card').forEach(card => {
+        const trigger = card.querySelector('.waitlist-trigger');
+        const form = card.querySelector('.waitlist-form');
+        const success = card.querySelector('.waitlist-success');
+
+        trigger.addEventListener('click', () => {
+          trigger.style.display = 'none';
+          form.classList.add('is-active');
+          form.querySelector('input').focus();
+        });
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const submitBtn = form.querySelector('button[type="submit"]');
+          submitBtn.disabled = true;
+          submitBtn.textContent = '...';
+
+          // Mock async request  swap for a real waitlist API call.
+          setTimeout(() => {
+            form.classList.remove('is-active');
+            success.classList.add('is-active');
+          }, 500);
+        });
+      });
+    })();
+
+    /* ---------------------------------------------------------------------
+       5. CONTACT FORM  mock submission
+       Replace the `setTimeout` below with a fetch() call to your backend
+       or form provider (e.g. Formspree, a serverless function, etc.).
+    --------------------------------------------------------------------- */
+    (function contactForm() {
+      const form = document.getElementById('contact-form');
+      const success = document.getElementById('form-success');
+      const resetBtn = document.getElementById('form-reset');
+      const submitBtn = document.getElementById('contact-submit');
+      const label = submitBtn.querySelector('.btn-label');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        label.textContent = 'Sending...';
+
+        // Mock async request  replace with a real submission handler.
+        setTimeout(() => {
+          form.classList.add('is-hidden');
+          success.classList.add('is-active');
+        }, 700);
+      });
+
+      resetBtn.addEventListener('click', () => {
+        form.reset();
+        form.classList.remove('is-hidden');
+        success.classList.remove('is-active');
+        submitBtn.disabled = false;
+        label.textContent = 'Send Message';
+      });
+    })();
+  </script>
+
+</body>
+</html>
